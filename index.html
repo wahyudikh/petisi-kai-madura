@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petisi Rel Madura</title>
+<meta name="description" content="Petisi kepada Presiden RI untuk percepatan reaktivasi jalur kereta api Kamal–Sumenep sesuai Perpres 80/2019.">
+<meta property="og:title" content="Hidupkan kembali rel Kamal–Sumenep">
+<meta property="og:description" content="Reaktivasi KA Madura tercantum di Perpres 80/2019 untuk 2020–2024. Relnya masih mati. Tanda tangani petisi kepada Presiden.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE civic campaign: firm, factual, warm toward Madura
+   IDEA the old Madoera Stoomtram line diagram: the petition fills the dead line station by station
+   PICTURE Kamal–Kalianget route across the hero; signatures move a tram along it to each station milestone
+   COLOUR Madura red field, black ink, white; sea blue of Selat Madura as support; red-white sakera stripe
+   TYPE Barlow Condensed (station signage) + Source Sans 3
+   LAYOUT laptop: red band with title + counter, route full width, then letter left / form right; phone: title, route, form, letter */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141112);--ink:light-dark(#18120f,#f2ede8);--mut:light-dark(#5e544d,#b8aea6);--line:light-dark(#ddd6cf,#3b3436);--panel:light-dark(#f6f3f0,#1d191a);--red:light-dark(#a3131c,#8c1018);--red2:light-dark(#7d0e15,#5e0a10);--sea:light-dark(#0b5f78,#6cc3dd);--ok:light-dark(#11663a,#6fd39b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(32px,4vw,44px)}
+h3{font-size:24px}
+p{margin:0 0 1em}
+a{color:var(--sea)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.demo{background:#18120f;color:#fff;font-size:15px;padding:8px max(5vw,16px);text-align:center}
+.demo[hidden]{display:none}
+header.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{font:700 24px "Barlow Condensed",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand b{color:light-dark(#a3131c,#ff7a7a)}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:600}
+.nav nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:6px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 18px "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--red2);border-color:var(--red2)}
+.btn.ghost{background:transparent;color:var(--red)}
+.btn.ghost:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.btn.sm{min-height:44px;font-size:16px;padding:8px 16px}
+.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.hero{background:var(--red);color:#fff}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero .lead{font-size:clamp(18px,2vw,21px);max-width:38em;margin:0;color:#fff}
+.hero .to{font-weight:600;font-size:17px;margin-bottom:10px;color:#ffd9d9}
+.count{text-align:right}
+.count .n{font:700 clamp(56px,8vw,96px)/.9 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.count .of{font-size:17px;color:#ffe3e3}
+.route{position:relative;height:190px;margin-top:clamp(16px,3vw,32px)}
+.route svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.route text{font-family:"Source Sans 3",sans-serif;fill:#fff}
+.stripe{height:14px;background:repeating-linear-gradient(180deg,#fff 0 3.5px,#c4161f 3.5px 7px)}
+.main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"letter form";gap:clamp(24px,4vw,56px);align-items:start}
+.letter{grid-area:letter}
+.card{grid-area:form;position:sticky;top:76px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,2.5vw,28px)}
+.letter .salam{font-weight:700}
+.demands{counter-reset:d;list-style:none;padding:0;margin:0 0 1.2em}
+.demands li{counter-increment:d;position:relative;padding:14px 0 14px 52px;border-top:1px solid var(--line)}
+.demands li::before{content:counter(d);position:absolute;left:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font:700 20px/36px "Barlow Condensed",sans-serif;text-align:center}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:16px "Source Sans 3",sans-serif;padding:11px 12px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:6px;background:var(--bg);color:var(--ink);min-height:46px}
+textarea{min-height:88px;resize:vertical}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:600}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:3px solid var(--sea);outline-offset:-3px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:16px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--red)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.note{font-size:15px;color:var(--mut)}
+.err{color:var(--red);font-weight:600;min-height:1.4em;margin:10px 0 0}
+.full{width:100%}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:8px 0 18px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--sea);transition:width .3s}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:block;padding:8px 13px;min-height:40px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:20px;cursor:pointer;font-size:16px;background:var(--bg)}
+.chip input:checked+span{background:var(--sea);border-color:var(--sea);color:light-dark(#fff,#0b1d24)}
+.chip input:focus-visible+span{outline:3px solid var(--sea);outline-offset:2px}
+.likert{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.likert small{font-size:14px;color:var(--mut)}
+.od{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:8px}
+.share{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.share a,.share button{min-height:46px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "Source Sans 3",sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{border-color:var(--ink)}
+.linkbox{display:flex;gap:8px}
+.linkbox input{font-size:15px}
+.big{font:700 34px/1.05 "Barlow Condensed",sans-serif;margin-bottom:8px}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0;border-top:2px solid var(--ink);margin-top:20px}
+.facts div{padding:16px 18px 16px 0;border-bottom:1px solid var(--line)}
+.facts b{display:block;font:700 clamp(36px,4vw,48px)/1 "Barlow Condensed",sans-serif;color:var(--red);white-space:nowrap}
+.facts span{display:block;margin-top:6px}
+.facts small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:16px}
+.bar i{display:block;height:14px;background:var(--red);border-radius:2px;min-width:2px}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.recent{list-style:none;padding:0;margin:0}
+.recent li{padding:8px 0;border-bottom:1px solid var(--line)}
+.recent span{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl{list-style:none;padding:0;margin:0;border-left:3px solid var(--red)}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0 12px 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:-9px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.tl li.now::before{background:var(--red)}
+.tl b{font:700 22px/1.2 "Barlow Condensed",sans-serif;white-space:nowrap}
+.tl small{display:block;color:var(--mut);font-size:14px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:18px}
+details p{margin:0 0 14px}
+.src{columns:2 22em;padding-left:1.2em}
+.src li{margin-bottom:8px;break-inside:avoid}
+footer{background:#18120f;color:#e9e3dd}
+footer a{color:#9fd8ea}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr);grid-template-areas:"form" "letter"}.card{position:static}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero .top{grid-template-columns:minmax(0,1fr)}.count{text-align:left}.nav nav{display:none}.bar{grid-template-columns:8em minmax(0,1fr) 3em}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:700;font-size:14px;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Mode pratinjau: tanda tangan hanya tersimpan di browser ini. Hubungkan ke Google Apps Script sebelum dipublikasikan.</div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">Rel <b>Madura</b></a>
+  <nav><a href="#petisi">Petisi</a><a href="#mengapa">Mengapa</a><a href="#linimasa">Linimasa</a><a href="#faq">Tanya jawab</a></nav>
+  <a class="btn sm" href="#ttd">Tanda tangani</a>
+</div></header>
+
+<section class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <p class="to">Petisi kepada Presiden Republik Indonesia</p>
+      <h1>Hidupkan kembali rel Kamal–Sumenep</h1>
+      <p class="lead">Reaktivasi jalur kereta api Madura sudah tercantum dalam Perpres 80/2019 dengan target 2020–2024. Tenggat itu sudah lewat, dan relnya masih mati.</p>
+    </div>
+    <div class="count" aria-live="polite">
+      <div class="n" id="c-n">0</div>
+      <div class="of">penanda tangan dari target <span id="c-t">10.000</span><br><span id="c-v">0 terverifikasi</span></div>
+    </div>
+  </div>
+  <div class="route" id="route" role="img" aria-label="Jalur Kamal sampai Kalianget. Setiap stasiun adalah target jumlah dukungan."><svg id="route-svg"></svg></div>
+</div></section>
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="band" id="petisi"><div class="wrap main">
+  <aside class="card" id="ttd" aria-label="Formulir petisi">
+    <!-- 1. tanda tangan -->
+    <form id="f-sign" novalidate>
+      <h2 style="font-size:34px">Tanda tangani petisi</h2>
+      <p class="note">Sekitar 20 detik. Kontak Anda tidak pernah ditampilkan.</p>
+      <label class="f" for="f-nama">Nama lengkap</label>
+      <input type="text" id="f-nama" autocomplete="name" maxlength="80" required>
+      <label class="f" for="f-kontak">Kontak untuk verifikasi</label>
+      <div class="seg" role="radiogroup" aria-label="Jenis kontak">
+        <label><input type="radio" name="kj" id="kj-email" value="email" checked><span>Email</span></label>
+        <label><input type="radio" name="kj" id="kj-wa" value="wa"><span>WhatsApp</span></label>
+      </div>
+      <input type="email" id="f-kontak" autocomplete="email" inputmode="email" placeholder="nama@email.com" maxlength="120" required>
+      <label class="f" for="f-dom">Domisili</label>
+      <select id="f-dom" required><option value="">Pilih kabupaten/kota</option></select>
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" id="f-web" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check"><input type="checkbox" id="f-tampil"><span>Tampilkan nama depan dan kabupaten saya di daftar pendukung</span></label>
+      <label class="check"><input type="checkbox" id="f-setuju" required><span>Saya berusia 17 tahun ke atas dan menyetujui <a href="#privasi">kebijakan privasi</a></span></label>
+      <button class="btn full" type="submit" id="b-sign">Tanda tangani</button>
+      <p class="err" id="e-sign" role="alert"></p>
+    </form>
+
+    <!-- 2. terima kasih -->
+    <div id="f-thanks" hidden>
+      <div class="big" id="t-head">Terima kasih!</div>
+      <p id="t-body"></p>
+      <p>Mau bantu memperkuat data kajian reaktivasi? Survei singkat, semua pertanyaan boleh dilewati.</p>
+      <button class="btn full" type="button" id="b-survey">Isi survei (±2 menit)</button>
+      <div class="row"><button class="btn ghost sm full" type="button" id="b-skip">Lewati, langsung bagikan</button></div>
+    </div>
+
+    <!-- 3. survei -->
+    <form id="f-survey" hidden novalidate>
+      <div class="note" id="s-step">Langkah 1 dari 3</div>
+      <div class="prog"><i id="s-prog" style="width:33%"></i></div>
+      <div data-step="1"><h3>Tentang Anda</h3><div id="q1"></div></div>
+      <div data-step="2" hidden><h3>Perjalanan Anda</h3><div id="q2"></div></div>
+      <div data-step="3" hidden><h3>Ekonomi dan dukungan</h3><div id="q3"></div>
+        <label class="f" for="s-testi">Mengapa Madura butuh kereta? (opsional)</label>
+        <textarea id="s-testi" maxlength="280"></textarea>
+        <label class="check"><input type="checkbox" id="s-tpub"><span>Boleh dikutip tanpa nama di materi kampanye</span></label>
+        <label class="check"><input type="checkbox" id="s-riset"><span>Jawaban saya boleh dipakai untuk penelitian akademik secara anonim</span></label>
+        <label class="check"><input type="checkbox" id="s-kontak"><span>Saya bersedia dihubungi untuk survei lanjutan</span></label>
+      </div>
+      <div class="row">
+        <button class="btn ghost sm" type="button" id="s-back">Kembali</button>
+        <button class="btn sm" type="button" id="s-next">Lanjut</button>
+      </div>
+      <p class="err" id="e-survey" role="alert"></p>
+    </form>
+
+    <!-- 4. bagikan -->
+    <div id="f-share" hidden>
+      <div class="big">Satu tanda tangan menjadi sepuluh</div>
+      <p>Kirim tautan pribadi Anda ke grup keluarga, kampung, dan kampus. Tautan ini memuat kode Anda, jadi kami bisa menghitung berapa orang yang ikut karena ajakan Anda.</p>
+      <div class="linkbox"><input type="text" id="sh-link" readonly aria-label="Tautan pribadi"><button class="btn sm" type="button" id="sh-copy">Salin</button></div>
+      <div class="share">
+        <a id="sh-wa" data-ev="share_wa" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="sh-tg" data-ev="share_tg" target="_blank" rel="noopener">Telegram</a>
+        <a id="sh-fb" data-ev="share_fb" target="_blank" rel="noopener">Facebook</a>
+        <a id="sh-x" data-ev="share_x" target="_blank" rel="noopener">X</a>
+      </div>
+      <button class="btn ghost sm full" type="button" id="sh-text">Salin teks untuk Instagram/TikTok</button>
+      <p class="note" id="sh-msg" aria-live="polite"></p>
+      <p class="note"><button type="button" id="b-reset" style="background:none;border:0;padding:0;color:var(--sea);text-decoration:underline;font:inherit;cursor:pointer">Tanda tangan untuk orang lain di perangkat ini</button></p>
+    </div>
+  </aside>
+
+  <article class="letter">
+    <h2>Surat untuk Presiden</h2>
+    <p class="salam">Kepada Yth. Bapak Presiden Republik Indonesia,</p>
+    <p>Pada 20 November 2019, Presiden menetapkan Peraturan Presiden Nomor 80 Tahun 2019 tentang percepatan pembangunan ekonomi di Jawa Timur. Lampirannya, yang menurut Pasal 2 ayat (3) merupakan bagian tidak terpisahkan dari Perpres, mencantumkan proyek nomor 47: <strong>Reaktivasi Jalur KA Kamal–Sumenep</strong>, melintasi Kabupaten Bangkalan, Sampang, Pamekasan, dan Sumenep, dengan estimasi investasi Rp3,375 triliun dari BUMN.</p>
+    <p>Rencana Induk itu disusun untuk periode 2020–2024. Periode tersebut telah berakhir, namun jalur ini belum juga hidup. Sementara itu, lampiran yang sama mencatat Sampang dan Sumenep sebagai kabupaten dengan tingkat kemiskinan tertinggi di Jawa Timur, dan Sumenep dengan pertumbuhan ekonomi terendah.</p>
+    <p>Kami menyambut arahan Bapak untuk mereaktivasi rel kereta hingga 12.000 kilometer sampai 2029. Pasal 10 Perpres 80/2019 menempatkan perubahan daftar proyek pada persetujuan Presiden. Karena itu kami memohon:</p>
+    <ol class="demands">
+      <li>Menetapkan reaktivasi jalur KA Kamal–Sumenep sebagai bagian dari program reaktivasi rel nasional hingga 2029.</li>
+      <li>Memperbarui jadwal Rencana Induk Perpres 80/2019 yang berakhir pada 2024, serta menugaskan Kementerian Perhubungan dan PT KAI memutakhirkan studi kelayakan dan desain teknis jalur Madura.</li>
+      <li>Memastikan skema pendanaannya, melalui APBN, BUMN, atau kerja sama pemerintah dan badan usaha, sebagaimana diatur Pasal 7.</li>
+    </ol>
+    <p>Hormat kami,<br>para penanda tangan petisi ini.</p>
+  </article>
+</div></section>
+
+<section class="band alt" id="dukungan"><div class="wrap two">
+  <div><h2>Sebaran pendukung</h2><div class="bars" id="bars"></div><p class="note" id="bars-empty">Belum ada tanda tangan. Jadilah yang pertama.</p></div>
+  <div><h2>Pendukung terbaru</h2><ul class="recent" id="recent"></ul><p class="note" id="recent-empty">Nama pendukung yang memilih tampil akan muncul di sini.</p></div>
+</div></section>
+
+<section class="band" id="mengapa"><div class="wrap">
+  <h2>Janji yang sudah tertulis, rel yang belum kembali</h2>
+  <p style="max-width:44em">Pulau Madura dikenal sebagai pemasok garam terbesar nasional, penghasil rumput laut, tembakau, dan sapi Madura. Perpres 80/2019 menempatkan Madura dalam koridor maritim dan logistik Tuban–Gresik–Bangkalan–Sumenep, dan menyebut revitalisasi jalur kereta api sebagai bagian dari pembangunan konektivitas antarkawasan.</p>
+  <div class="facts">
+    <div><b>Rp3,375 T</b><span>Estimasi investasi reaktivasi Kamal–Sumenep</span><small>Lampiran Perpres 80/2019, proyek no. 47</small></div>
+    <div><b>2020–2024</b><span>Periode Rencana Induk, kini sudah lewat</span><small>Lampiran Perpres 80/2019, Bab V.1</small></div>
+    <div><b>21,21%</b><span>Kemiskinan Kab. Sampang 2018, tertinggi di Jawa Timur</span><small>Lampiran Perpres 80/2019</small></div>
+    <div><b>2,86%</b><span>Pertumbuhan ekonomi Sumenep, terendah di Jawa Timur</span><small>Triwulan I-2019, Lampiran Perpres 80/2019</small></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="dasar"><div class="wrap">
+  <h2>Dasar hukumnya</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Ketentuan</th><th>Isi</th><th>Artinya bagi petisi ini</th></tr></thead>
+    <tbody>
+      <tr><td>Pasal 2 ayat (3)</td><td>Rencana Induk tercantum dalam lampiran yang tidak terpisahkan dari Perpres.</td><td>Daftar proyek, termasuk rel Madura, mengikat.</td></tr>
+      <tr><td>Pasal 4</td><td>Ketentuan percepatan Proyek Strategis Nasional berlaku pula bagi Perpres ini.</td><td>Proyek ini berhak atas perlakuan percepatan.</td></tr>
+      <tr><td>Pasal 7</td><td>Pendanaan dari APBN, APBD, KPBU, dan/atau sumber lain yang sah.</td><td>Skema pembiayaan sudah dibuka.</td></tr>
+      <tr><td>Pasal 9</td><td>Menko Perekonomian memantau dan melapor kepada Presiden paling sedikit enam bulan sekali.</td><td>Kemajuan proyek seharusnya dilaporkan berkala.</td></tr>
+      <tr><td>Pasal 10</td><td>Perubahan daftar proyek ditetapkan setelah mendapat persetujuan Presiden.</td><td>Presiden memegang keputusan atas proyek ini.</td></tr>
+      <tr><td>Pasal 11 huruf c</td><td>Menteri, gubernur, dan bupati wajib menyesuaikan dokumen perencanaannya.</td><td>Pemerintah daerah Madura dan Jatim ikut terikat.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin-top:28px">Proyek kereta di Madura dalam lampiran</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>No.</th><th>Proyek</th><th>Lokasi</th><th style="text-align:right">Rp miliar</th><th>Dana</th></tr></thead>
+    <tbody>
+      <tr><td>47</td><td>Reaktivasi Jalur KA Kamal–Sumenep</td><td>Bangkalan, Sampang, Pamekasan, Sumenep</td><td class="num">3.375,00</td><td>BUMN</td></tr>
+      <tr><td>46</td><td>ART Pelabuhan Kamal – Sta. Bangkalan – Sta. Surabaya Pasarturi</td><td>Bangkalan, Surabaya</td><td class="num">3.592,89</td><td>BUMN</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="linimasa"><div class="wrap">
+  <h2>Linimasa rel Madura</h2>
+  <ol class="tl">
+    <li><b>1897</b><div>Madoera Stoomtram Maatschappij mulai membangun jalur trem uap untuk mengangkut garam, hingga membentang ±225 km dari Kamal ke Kalianget.<small>mojok.co, 2023</small></div></li>
+    <li><b>1942–1945</b><div>Banyak rel dibongkar pada masa pendudukan Jepang.<small>mojok.co, 2023</small></div></li>
+    <li><b>1987</b><div>Jalur resmi ditutup karena sepi penumpang. Asetnya kini di bawah PT KAI Daop 8 Surabaya.<small>mojok.co, 2023</small></div></li>
+    <li><b>Nov 2019</b><div>Perpres 80/2019 mencantumkan reaktivasi Kamal–Sumenep senilai Rp3,375 triliun.<small>Lampiran Perpres 80/2019</small></div></li>
+    <li><b>Des 2019</b><div>Pemprov Jatim menyatakan mendahulukan perbaikan jalan Madura sebelum rel.<small>suarasurabaya.net</small></div></li>
+    <li><b>2023</b><div>Bupati Sumenep menyurati Presiden dan beraudiensi dengan Menteri Perhubungan; Kemenhub menyatakan akan mengkaji. Estimasi biaya disebut naik menjadi sekitar Rp7 triliun.<small>detikFinance, Mei 2023</small></div></li>
+    <li><b>Des 2024</b><div>Periode Rencana Induk 2020–2024 berakhir tanpa reaktivasi.</div></li>
+    <li><b>Sep 2025</b><div>DJKA Kemenhub memasukkan Kamal–Sumenep di antara 13 jalur nonaktif di Jawa dalam rencana reaktivasi Ripnas 2030, dengan catatan bergantung pada anggaran.<small>Bisnis.com</small></div></li>
+    <li><b>Des 2025</b><div>Arahan Presiden: reaktivasi hingga 12.000 km rel sampai 2029. Tahap awal 500–600 km pada 2026 diprioritaskan untuk Bandung Raya; Madura belum disebut.<small>Bisnis.com, detikFinance</small></div></li>
+    <li class="now"><b>Sekarang</b><div>Warga menagih janji yang sudah tertulis. Petisi ini akan diserahkan kepada Presiden.</div></li>
+  </ol>
+</div></section>
+
+<section class="band alt" id="faq"><div class="wrap" style="max-width:860px">
+  <h2>Tanya jawab</h2>
+  <details><summary>Apa dasar petisi ini?</summary><p>Lampiran Perpres 80/2019, proyek nomor 47: Reaktivasi Jalur KA Kamal–Sumenep. Perpres ini masih berlaku dan, sejauh penelusuran kami, belum pernah diubah.</p></details>
+  <details><summary>Bukankah relnya sudah banyak hilang?</summary><p>Benar, sebagian besar rel sudah tidak ada sejak masa pendudukan Jepang. Reaktivasi berarti membangun kembali jalur di trase lama yang asetnya dikelola PT KAI. Karena itu biayanya besar, dan karena itu pula kami meminta studi kelayakan dan desain teknis dimutakhirkan.</p></details>
+  <details><summary>Apakah akan ada penumpangnya?</summary><p>Itu pertanyaan yang harus dijawab studi kelayakan terbaru, bukan asumsi. Survei opsional di halaman ini membantu: jawaban anonim tentang perjalanan Anda menjadi data awal kajian permintaan.</p></details>
+  <details><summary>Mengapa tidak memperbaiki jalan saja?</summary><p>Perpres 80/2019 memuat keduanya. Jalan melayani perjalanan pendek dan fleksibel; rel unggul untuk angkutan barang seperti garam dan tembakau dalam jumlah besar, sehingga beban jalan berkurang. Keduanya saling melengkapi.</p></details>
+  <details><summary>Mengapa ditujukan kepada Presiden?</summary><p>Perpres ditetapkan Presiden, perubahan daftar proyeknya memerlukan persetujuan Presiden (Pasal 10), dan program reaktivasi 12.000 km berasal dari arahan Presiden.</p></details>
+  <details><summary>Mengapa perlu email atau nomor WhatsApp?</summary><p>Agar satu orang hanya tercatat sekali dan dukungan bisa diverifikasi. Kontak disimpan tersandi untuk pengecekan ganda dan tidak pernah ditampilkan.</p></details>
+  <details><summary>Bagaimana petisi diserahkan?</summary><p>Rekap jumlah dan sebaran kabupaten penanda tangan terverifikasi akan diserahkan melalui jalur resmi kepada Presiden. Daftar nama hanya memuat penanda tangan yang memilih menampilkan namanya.</p></details>
+</div></section>
+
+<section class="band" id="privasi"><div class="wrap two">
+  <div>
+    <h2>Kebijakan privasi</h2>
+    <p>Data dikelola oleh <strong class="cfg-ini">Wahyudi Kholilullah, S.T.</strong> sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p>
+    <p><strong>Yang dikumpulkan:</strong> nama, email atau nomor WhatsApp, domisili, waktu, jenis perangkat, dan sumber tautan. Survei bersifat opsional.</p>
+    <p><strong>Tujuan:</strong> menghitung dan memverifikasi dukungan; penelitian akademik secara anonim hanya jika Anda mencentang izinnya; menghubungi Anda hanya jika Anda bersedia.</p>
+  </div>
+  <div>
+    <p><strong>Yang tampil publik:</strong> jumlah dukungan, sebaran per kabupaten, serta nama depan dan kabupaten bagi yang memilih tampil. Kontak tidak pernah ditampilkan, dijual, atau dibagikan.</p>
+    <p><strong>Penyimpanan:</strong> data identitas dihapus paling lambat 12 bulan setelah petisi diserahkan. Data survei yang telah dianonimkan dapat disimpan untuk keperluan penelitian.</p>
+    <p><strong>Hak Anda:</strong> meminta salinan, perbaikan, atau penghapusan data, serta menarik persetujuan, melalui email <span class="cfg-email">wahyuhrpm04@gmail.com</span>.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="sumber"><div class="wrap">
+  <h2>Sumber</h2>
+  <ul class="src">
+    <li><a href="https://peraturan.bpk.go.id/Details/126140/perpres-no-80-tahun-2019">Perpres No. 80 Tahun 2019 beserta lampiran, JDIH BPK</a></li>
+    <li><a href="https://www.suarasurabaya.net/?p=350053">Proyek Jalan di Madura Lebih Prioritas daripada Reaktivasi Jalur Kereta Api, Suara Surabaya, Des 2019</a></li>
+    <li><a href="https://finance.detik.com/infrastruktur/d-6733757/madura-butuh-kereta-api-perlu-rp-7-t-hidupkan-200-km-jalur-mati-suri">Madura Butuh Kereta Api, Perlu Rp7 T Hidupkan 200 Km Jalur Mati Suri, detikFinance, Mei 2023</a></li>
+    <li><a href="https://mojok.co/kilas/reaktivasi-jalur-ka-madura-mungkin-butuh-waktu-lama-besinya-banyak-yang-hilang/">Reaktivasi Jalur KA Madura Mungkin Butuh Waktu Lama, Mojok, Agu 2023</a></li>
+    <li><a href="https://ekonomi.bisnis.com/read/20250930/98/1916031/pemerintah-mau-reaktivasi-jalur-kereta-api-mati-anggaran-siap">Pemerintah Mau Reaktivasi Jalur Kereta Api Mati, Anggaran Siap?, Bisnis.com, Sep 2025</a></li>
+    <li><a href="https://ekonomi.bisnis.com/read/20251223/98/1939133/bos-kai-proyek-reaktivasi-12000-km-rel-kereta-dimulai-2026">Bos KAI: Proyek Reaktivasi 12.000 Km Rel Kereta Dimulai 2026, Bisnis.com, Des 2025</a></li>
+  </ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p><strong>Petisi Rel Madura</strong>, diinisiasi oleh <span class="cfg-ini">Wahyudi Kholilullah, S.T.</span>. Kontak: <span class="cfg-email">wahyuhrpm04@gmail.com</span></p>
+  <p class="note" style="color:#c9c0b8">Ini inisiatif warga, bukan situs resmi pemerintah atau PT Kereta Api Indonesia.</p>
+</div></footer>
+
+<script>
+{
+// ============ PENGATURAN (ubah sebelum dipublikasikan) ============
+const C = {
+  ENDPOINT: 'https://script.google.com/macros/s/AKfycbylK6buFmKfnUhmhaiqe7AEm1NSyrHtdnwfx8L43AlNWPxHRNPgIZdtEd8hUYmxLzA9lQ/exec', // URL Web App Google Apps Script
+  SITE_URL: '',            // boleh kosong: otomatis memakai alamat halaman ini
+  TARGET: 10000,           // target tanda tangan
+  INISIATOR: 'Wahyudi Kholilullah, S.T.',
+  EMAIL: 'wahyuhrpm04@gmail.com'
+};
+// ==================================================================
+const OPSI = {"domisili": ["Kab. Bangkalan", "Kab. Sampang", "Kab. Pamekasan", "Kab. Sumenep", "Kota Surabaya", "Kab/Kota lain di Jawa Timur", "Provinsi lain", "Luar negeri"], "usia": ["17–24", "25–34", "35–44", "45–54", "55–64", "65+"], "jk": ["Laki-laki", "Perempuan", "Tidak ingin menyebut"], "pendidikan": ["SD atau di bawahnya", "SMP/sederajat", "SMA/SMK/sederajat", "Pesantren/nonformal", "Diploma", "S1", "S2/S3"], "pekerjaan": ["Pelajar/mahasiswa", "Petani/petambak garam", "Nelayan/pembudidaya rumput laut", "Peternak", "Pedagang/UMKM", "Buruh/pekerja harian", "Sopir/jasa angkutan", "Karyawan swasta", "PNS/TNI/Polri/BUMN", "Guru/ustaz/tenaga pendidik", "Ibu rumah tangga", "Tidak bekerja", "Lainnya"], "biaya_transport": ["\u003c Rp100 rb", "Rp100–250 rb", "Rp250–500 rb", "Rp500 rb–1 jt", "> Rp1 jt", "Tidak tahu"], "frekuensi": ["Hampir setiap hari", "1–3 kali seminggu", "1–3 kali sebulan", "Beberapa kali setahun", "Hampir tidak pernah"], "tujuan_perjalanan": ["Bekerja", "Sekolah/kuliah", "Berdagang/kirim barang", "Keluarga/sosial", "Wisata/ziarah", "Berobat", "Lainnya"], "moda": ["Sepeda motor", "Mobil pribadi", "Bus", "Elf/angkutan umum", "Travel", "Truk/pikap", "Lainnya"], "titik": ["Kamal", "Bangkalan", "Sampang", "Pamekasan", "Sumenep", "Kalianget", "Surabaya", "Lainnya"], "waktu_tempuh": ["\u003c 1 jam", "1–2 jam", "2–3 jam", "3–4 jam", "> 4 jam"], "beralih": ["1", "2", "3", "4", "5"], "wtp": ["\u003c Rp15 rb", "Rp15–30 rb", "Rp30–50 rb", "Rp50–75 rb", "> Rp75 rb", "Tidak tahu"], "kirim_barang": ["Ya, rutin", "Kadang-kadang", "Tidak"], "komoditas": ["Garam", "Tembakau", "Sapi/ternak", "Hasil laut/rumput laut", "Hasil pertanian", "Batik/kerajinan", "Lainnya"], "harapan": ["Waktu tempuh lebih pasti", "Ongkos lebih murah", "Lebih aman", "Angkutan barang/komoditas", "Jalan tidak macet", "Pemerataan ekonomi Madura", "Sejarah & identitas Madura"], "sumber_info": ["Instagram", "TikTok", "WhatsApp", "Facebook", "X/Twitter", "YouTube", "Berita online", "Teman/keluarga langsung", "Kampus/komunitas", "Lainnya"], "aksi_lanjut": ["Membagikan ke media sosial", "Mengajak keluarga/teman", "Ikut diskusi/FGD", "Menghubungi wakil rakyat", "Ikut aksi damai luring", "Belum bisa ikut lebih jauh"], "event": ["share_wa", "share_fb", "share_x", "share_tg", "copy_link", "copy_text"]};
+const STASIUN = [['Kamal', 0], ['Bangkalan', .1], ['Sampang', .35], ['Pamekasan', .6], ['Sumenep', .9], ['Kalianget', 1]];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n || 0).toLocaleString('id-ID');
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem('relmadura_' + k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('relmadura_' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem('relmadura_' + k); } catch (e) {} }
+};
+const qs = new URLSearchParams(location.search);
+const REF = (qs.get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+const UTM = (qs.get('utm_source') || '').slice(0, 40);
+let stats = { total: 0, terverifikasi: 0, per_domisili: {}, terbaru: [] };
+let saya = store.get('saya');
+let tMulai = 0, shown = 0;
+
+document.querySelectorAll('.cfg-ini').forEach(e => e.textContent = C.INISIATOR);
+document.querySelectorAll('.cfg-email').forEach(e => e.textContent = C.EMAIL);
+$('#demo').hidden = !!C.ENDPOINT;
+$('#c-t').textContent = fmt(C.TARGET);
+$('#f-dom').insertAdjacentHTML('beforeend', OPSI.domisili.map(d => `<option>${esc(d)}</option>`).join(''));
+
+// ---------- backend (Apps Script) atau pratinjau lokal ----------
+const demo = {
+  data: store.get('demo') || [],
+  save() { store.set('demo', this.data); },
+  stats() {
+    const p = {}; this.data.forEach(r => p[r.domisili] = (p[r.domisili] || 0) + 1);
+    return { ok: true, total: this.data.length, terverifikasi: 0, per_domisili: p,
+      terbaru: this.data.filter(r => r.tampil).slice(-8).reverse().map(r => ({ nama: r.nama.split(' ')[0], domisili: r.domisili, waktu: r.waktu })) };
+  },
+  post(o) {
+    if (o.action !== 'sign') return { ok: true };
+    const k = o.kontak.trim().toLowerCase();
+    const ada = this.data.find(r => r.k === k);
+    if (ada) return { ok: true, duplikat: true, ref_kode: ada.ref, total: this.data.length };
+    const ref = Math.random().toString(36).slice(2, 8).toUpperCase();
+    this.data.push({ k, nama: o.nama, tampil: o.tampil, domisili: o.domisili, ref, waktu: new Date().toISOString() });
+    this.save();
+    return { ok: true, id: 'DEMO' + this.data.length, token: 'demo', ref_kode: ref, total: this.data.length };
+  }
+};
+async function api(o) {
+  if (!C.ENDPOINT) return o ? demo.post(o) : demo.stats();
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const r = o ? await fetch(C.ENDPOINT, { method: 'POST', body: JSON.stringify(o), signal: ctl.signal, keepalive: o.action === 'event' })
+                : await fetch(C.ENDPOINT + '?action=stats', { signal: ctl.signal });
+    return await r.json();
+  } finally { clearTimeout(tm); }
+}
+
+// ---------- gambar jalur ----------
+const svg = $('#route-svg');
+function loko(x, y) {
+  return `<g transform="translate(${x - 22},${y - 34})" aria-hidden="true">
+    <rect x="0" y="6" width="30" height="18" rx="2" fill="#fff"/><rect x="26" y="0" width="18" height="24" rx="2" fill="#fff"/>
+    <rect x="30" y="4" width="10" height="8" fill="var(--red)"/><rect x="6" y="0" width="6" height="8" fill="#fff"/>
+    <circle cx="10" cy="26" r="5" fill="#18120f" stroke="#fff" stroke-width="2"/><circle cx="34" cy="26" r="5" fill="#18120f" stroke="#fff" stroke-width="2"/>
+    <circle cx="9" cy="-5" r="4" fill="#fff" opacity=".7"/><circle cx="3" cy="-11" r="3" fill="#fff" opacity=".45"/></g>`;
+}
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight, pad = W < 520 ? 22 : 34, y = 56;
+  const X = f => pad + f * (W - pad * 2);
+  const p = Math.min(shown / C.TARGET, 1);
+  let s = `<line x1="${X(0)}" y1="${y}" x2="${X(1)}" y2="${y}" stroke="#fff" stroke-opacity=".38" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>`;
+  s += `<line x1="${X(0)}" y1="${y}" x2="${X(p)}" y2="${y}" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`;
+  STASIUN.forEach(([nama, f], i) => {
+    const x = X(f), reached = p >= f && (f > 0 ? shown > 0 : true);
+    const anchor = i === 0 ? 'start' : i === STASIUN.length - 1 ? 'end' : 'middle';
+    const lx = i === 0 ? x - 8 : i === STASIUN.length - 1 ? x + 8 : x;
+    const row = i % 2 ? 46 : 0;
+    s += `<circle cx="${x}" cy="${y}" r="${reached ? 11 : 9}" fill="${reached ? '#fff' : 'var(--red)'}" stroke="#fff" stroke-width="4"/>`;
+    if (row) s += `<line x1="${x}" y1="${y + 14}" x2="${x}" y2="${y + 26 + row - 14}" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>`;
+    s += `<text x="${lx}" y="${y + 34 + row}" text-anchor="${anchor}" font-size="${W < 520 ? 15 : 18}" font-weight="700">${nama}</text>`;
+    s += `<text x="${lx}" y="${y + 53 + row}" text-anchor="${anchor}" font-size="14" fill-opacity=".85">${f ? fmt(Math.round(C.TARGET * f)) : 'mulai'}</text>`;
+  });
+  s += loko(X(p), y);
+  svg.innerHTML = s;
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+
+function animasi(target) {
+  const dari = shown, t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1200;
+  const step = t => {
+    const k = dur ? Math.min((t - t0) / dur, 1) : 1, e = 1 - (1 - k) ** 3;
+    shown = Math.round(dari + (target - dari) * e);
+    $('#c-n').textContent = fmt(shown); draw();
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function renderStats() {
+  animasi(stats.total || 0);
+  $('#c-v').textContent = C.ENDPOINT ? fmt(stats.terverifikasi) + ' terverifikasi' : 'mode pratinjau';
+  const ent = Object.entries(stats.per_domisili || {}).sort((a, b) => b[1] - a[1]);
+  const mx = Math.max(1, ...ent.map(e => e[1]));
+  $('#bars').innerHTML = ent.map(([d, n]) => `<div class="bar"><span>${esc(d)}</span><i style="width:${(n / mx * 100).toFixed(1)}%"></i><em>${fmt(n)}</em></div>`).join('');
+  $('#bars-empty').hidden = ent.length > 0;
+  const rc = stats.terbaru || [];
+  $('#recent').innerHTML = rc.map(r => `<li><strong>${esc(r.nama)}</strong> <span>dari ${esc(r.domisili)}</span></li>`).join('');
+  $('#recent-empty').hidden = rc.length > 0;
+}
+async function muatStats() {
+  try { const r = await api(); if (r && r.ok) { stats = r; renderStats(); } } catch (e) { renderStats(); }
+}
+
+// ---------- formulir tanda tangan ----------
+const fSign = $('#f-sign');
+fSign.addEventListener('focusin', () => { if (!tMulai) tMulai = Date.now(); });
+document.querySelectorAll('input[name=kj]').forEach(r => r.addEventListener('change', () => {
+  const wa = $('#kj-wa').checked, k = $('#f-kontak');
+  k.type = wa ? 'tel' : 'email'; k.inputMode = wa ? 'tel' : 'email';
+  k.autocomplete = wa ? 'tel' : 'email'; k.placeholder = wa ? '08xx xxxx xxxx' : 'nama@email.com'; k.value = '';
+}));
+fSign.addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const err = $('#e-sign'), wa = $('#kj-wa').checked;
+  const nama = $('#f-nama').value.trim(), kontak = $('#f-kontak').value.trim(), dom = $('#f-dom').value;
+  err.textContent = '';
+  if (nama.length < 2) { err.textContent = 'Nama wajib diisi.'; $('#f-nama').focus(); return; }
+  if (wa ? !/^(\+?62|0)?8\d{7,12}$/.test(kontak.replace(/[\s-]/g, '')) : !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(kontak)) {
+    err.textContent = wa ? 'Nomor WhatsApp belum benar, contoh 0812 3456 7890.' : 'Alamat email belum benar.'; $('#f-kontak').focus(); return;
+  }
+  if (!dom) { err.textContent = 'Pilih domisili Anda.'; $('#f-dom').focus(); return; }
+  if (!$('#f-setuju').checked) { err.textContent = 'Centang persetujuan kebijakan privasi terlebih dahulu.'; return; }
+  const b = $('#b-sign'); b.disabled = true; b.textContent = 'Mengirim…';
+  try {
+    const r = await api({ action: 'sign', nama, kontak_jenis: wa ? 'wa' : 'email', kontak, domisili: dom,
+      tampil: $('#f-tampil').checked, setuju: true, ref: REF, utm: UTM, website: $('#f-web').value,
+      perangkat: matchMedia('(pointer: coarse)').matches ? 'mobile' : 'desktop',
+      durasi: tMulai ? (Date.now() - tMulai) / 1000 : 0 });
+    if (!r || !r.ok) throw new Error(r && r.error || 'Gagal');
+    saya = { nama: nama.split(' ')[0], email: !wa, ref_kode: r.ref_kode, id: r.id, token: r.token, duplikat: !!r.duplikat, survei: !!r.duplikat };
+    store.set('saya', saya);
+    if (r.total) { stats.total = r.total; }
+    await muatStats();
+    tampil(r.duplikat ? 'share' : 'thanks');
+  } catch (e) {
+    err.textContent = e.message && e.message !== 'Gagal' && e.name !== 'AbortError' && e.name !== 'TypeError' ? e.message : 'Gagal terhubung ke server. Periksa koneksi Anda lalu coba lagi.';
+  } finally { b.disabled = false; b.textContent = 'Tanda tangani'; }
+});
+
+// ---------- survei ----------
+const chips = (k, opsi, multi, maks) => `<div class="chips">${opsi.map((o, i) =>
+  `<label class="chip"><input type="${multi ? 'checkbox' : 'radio'}" name="${k}" value="${esc(o)}" id="${k}-${i}"${maks ? ` data-max="${maks}"` : ''}><span>${esc(o)}</span></label>`).join('')}</div>`;
+const Q = (k, judul, multi, maks) => `<fieldset><legend>${judul}</legend>${chips(k, OPSI[k], multi, maks)}</fieldset>`;
+const sel = (id, lbl) => `<select id="${id}" aria-label="${lbl}"><option value="">${lbl}</option>${OPSI.titik.map(t => `<option>${esc(t)}</option>`).join('')}</select>`;
+$('#q1').innerHTML = Q('usia', 'Usia') + Q('jk', 'Jenis kelamin') + Q('pendidikan', 'Pendidikan terakhir') + Q('pekerjaan', 'Pekerjaan utama') +
+  Q('biaya_transport', 'Pengeluaran transportasi per bulan');
+$('#q2').innerHTML = Q('frekuensi', 'Seberapa sering bepergian antarkabupaten di Madura atau ke Surabaya?') +
+  Q('tujuan_perjalanan', 'Tujuan perjalanan yang paling sering') + Q('moda', 'Kendaraan yang biasa dipakai') +
+  `<fieldset><legend>Rute yang paling sering ditempuh</legend><div class="od">${sel('asal', 'Dari')}<span aria-hidden="true">→</span>${sel('tujuan', 'Ke')}</div></fieldset>` +
+  Q('waktu_tempuh', 'Lama perjalanan sekali jalan') +
+  `<fieldset><legend>Jika kereta Kamal–Sumenep aktif, seberapa mungkin Anda beralih ke kereta?</legend><div class="likert"><small>Sangat tidak mungkin</small>${chips('beralih', OPSI.beralih)}<small>Sangat mungkin</small></div></fieldset>` +
+  Q('wtp', 'Tarif kereta Kamal–Sumenep sekali jalan yang menurut Anda wajar');
+$('#q3').innerHTML = Q('kirim_barang', 'Apakah pekerjaan atau usaha Anda mengirim barang ke luar Madura?') +
+  Q('komoditas', 'Jika ya, barang apa? (boleh lebih dari satu)', true) + Q('harapan', 'Manfaat yang paling Anda harapkan (pilih maksimal 2)', true, 2) +
+  Q('sumber_info', 'Dari mana Anda tahu petisi ini?') + Q('aksi_lanjut', 'Apa lagi yang bersedia Anda lakukan? (boleh lebih dari satu)', true);
+const fS = $('#f-survey');
+fS.addEventListener('change', e => {
+  const m = +e.target.dataset.max;
+  if (m && e.target.checked && fS.querySelectorAll(`input[name="${e.target.name}"]:checked`).length > m) {
+    e.target.checked = false; $('#e-survey').textContent = `Pilih maksimal ${m}.`;
+  } else $('#e-survey').textContent = '';
+});
+let langkah = 1;
+function keLangkah(n) {
+  langkah = n;
+  fS.querySelectorAll('[data-step]').forEach(d => d.hidden = +d.dataset.step !== n);
+  $('#s-step').textContent = `Langkah ${n} dari 3`; $('#s-prog').style.width = (n / 3 * 100) + '%';
+  $('#s-back').style.visibility = n > 1 ? 'visible' : 'hidden';
+  $('#s-next').textContent = n < 3 ? 'Lanjut' : 'Kirim jawaban';
+  $('#ttd').scrollIntoView({ block: 'start' });
+}
+$('#s-back').addEventListener('click', () => keLangkah(langkah - 1));
+$('#s-next').addEventListener('click', async () => {
+  if (langkah < 3) return keLangkah(langkah + 1);
+  const v = k => (fS.querySelector(`input[name="${k}"]:checked`) || {}).value || '';
+  const vm = k => [...fS.querySelectorAll(`input[name="${k}"]:checked`)].map(i => i.value);
+  const j = {};
+  ['usia', 'jk', 'pendidikan', 'pekerjaan', 'biaya_transport', 'frekuensi', 'tujuan_perjalanan', 'moda', 'waktu_tempuh', 'beralih', 'wtp', 'kirim_barang', 'sumber_info'].forEach(k => j[k] = v(k));
+  ['komoditas', 'harapan', 'aksi_lanjut'].forEach(k => j[k] = vm(k));
+  Object.assign(j, { asal: $('#asal').value, tujuan: $('#tujuan').value, testimoni: $('#s-testi').value.trim(),
+    testimoni_publik: $('#s-tpub').checked, izin_riset: $('#s-riset').checked, izin_kontak: $('#s-kontak').checked });
+  const b = $('#s-next'); b.disabled = true; b.textContent = 'Mengirim…';
+  try {
+    const r = await api({ action: 'survey', id: saya.id, token: saya.token, jawaban: j });
+    if (!r || !r.ok) throw new Error(r && r.error || '');
+    saya.survei = true; store.set('saya', saya); tampil('share');
+  } catch (e) { $('#e-survey').textContent = e.message || 'Gagal mengirim. Coba lagi.'; }
+  finally { b.disabled = false; b.textContent = 'Kirim jawaban'; }
+});
+
+// ---------- berbagi ----------
+const BASE = C.SITE_URL || (location.protocol.startsWith('http') ? location.origin + location.pathname : '');
+const tautan = src => `${BASE}?ref=${encodeURIComponent(saya.ref_kode)}&utm_source=${src}`;
+const teks = 'Saya sudah menandatangani petisi kepada Presiden RI agar jalur kereta api Kamal–Sumenep segera direaktivasi, sesuai Perpres 80/2019. Dukung juga:';
+function siapkanShare() {
+  $('#sh-link').value = tautan('link');
+  $('#sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(teks + ' ' + tautan('wa'));
+  $('#sh-tg').href = 'https://t.me/share/url?url=' + encodeURIComponent(tautan('tg')) + '&text=' + encodeURIComponent(teks);
+  $('#sh-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(tautan('fb'));
+  $('#sh-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(teks) + '&url=' + encodeURIComponent(tautan('x'));
+}
+const catat = jenis => { if (saya && saya.id) api({ action: 'event', id: saya.id, jenis }).catch(() => {}); };
+document.querySelectorAll('[data-ev]').forEach(a => a.addEventListener('click', () => catat(a.dataset.ev)));
+async function salin(str, ev, msg) {
+  try { await navigator.clipboard.writeText(str); $('#sh-msg').textContent = msg; }
+  catch (e) { $('#sh-link').select(); $('#sh-msg').textContent = 'Tekan Ctrl+C atau tahan untuk menyalin.'; }
+  catat(ev);
+}
+$('#sh-copy').addEventListener('click', () => salin($('#sh-link').value, 'copy_link', 'Tautan disalin.'));
+$('#sh-text').addEventListener('click', () => salin(teks + ' ' + tautan('ig'), 'copy_text', 'Teks disalin. Tempel di bio, story, atau keterangan unggahan.'));
+
+// ---------- perpindahan tampilan kartu ----------
+function tampil(v) {
+  ['sign', 'thanks', 'survey', 'share'].forEach(k => $('#f-' + k).hidden = k !== v);
+  if (v === 'thanks') {
+    $('#t-head').textContent = `Terima kasih, ${saya.nama}!`;
+    $('#t-body').textContent = saya.email ? 'Tanda tangan Anda tercatat. Buka email Anda dan klik tautan konfirmasi agar dukungan terhitung terverifikasi.' : 'Tanda tangan Anda tercatat.';
+  }
+  if (v === 'survey') keLangkah(1);
+  if (v === 'share') {
+    siapkanShare();
+    if (saya.duplikat) $('#sh-msg').textContent = 'Kontak ini sudah pernah menandatangani. Terima kasih! Anda tetap bisa membagikan petisi.';
+  }
+}
+$('#b-survey').addEventListener('click', () => tampil('survey'));
+$('#b-skip').addEventListener('click', () => tampil('share'));
+$('#b-reset').addEventListener('click', () => { store.del('saya'); saya = null; fSign.reset(); tMulai = 0; tampil('sign'); $('#f-nama').focus(); });
+
+if (saya && saya.ref_kode) tampil(saya.survei ? 'share' : 'thanks');
+muatStats();
+}
+</script>
+</body>
+</html>
